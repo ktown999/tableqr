@@ -16,6 +16,11 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="TableQR — 1분 QR 메뉴판 · 테이블 포스터">
 <meta name="twitter:description" content="QR 메뉴판과 인쇄용 테이블 포스터를 1분 만에. 설치·서버·월 비용 0원.">
+<meta property="og:image" content="https://ktown999.github.io/tableqr/corebridge_card.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="510">
+<meta property="og:image:alt" content="코어브릿지 COREBRIDGE — 대표님과 시장을 이어주는 핵심 파트너">
+<meta name="twitter:image" content="https://ktown999.github.io/tableqr/corebridge_card.png">
 <link rel="canonical" href="https://ktown999.github.io/tableqr/">
 <style id="pageRule">@page{size:210mm 297mm;margin:0}</style>
 <style>
@@ -246,6 +251,8 @@ textarea{resize:vertical;min-height:60px;line-height:1.5}
 .site-foot{max-width:1320px;margin:0 auto;padding:26px 20px 40px;font-size:12px;color:var(--faint);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .site-foot b{color:var(--muted)}
 .foot-brand{max-width:1320px;margin:0 auto;padding:0 20px 36px;display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--faint);line-height:1.6}
+.foot-brand .brand-logo{display:block;height:28px;width:auto;border-radius:7px;margin-bottom:6px}
+.cta-box .cta-logo{display:block;height:36px;width:auto;border-radius:7px;margin-bottom:10px}
 .foot-brand b{color:var(--ink);font-size:12.5px;letter-spacing:.02em}
 .foot-brand a{color:var(--muted);font-weight:600;text-decoration:none}
 .foot-brand a:hover{color:var(--brand-ink)}
@@ -393,6 +400,7 @@ textarea{resize:vertical;min-height:60px;line-height:1.5}
     <span><b>TableQR</b> — 설치·서버·월 비용 없이 브라우저에서만 동작합니다. 입력한 내용은 이 컴퓨터 밖으로 나가지 않습니다.</span>
   </footer>
   <div class="foot-brand">
+    <img class="brand-logo" src="corebridge_logo.png" alt="코어브릿지 COREBRIDGE 로고" width="39" height="28">
     <b>코어브릿지 COREBRIDGE</b>
     <span id="brandSlogan">대표님과 시장을 이어주는 핵심 파트너, 코어브릿지가 끝까지 책임지고 함께하겠습니다.</span>
     <span>대표 <a href="tel:01022202409">010-2220-2409</a> · <a href="mailto:xxxu010@naver.com">xxxu010@naver.com</a></span>
@@ -405,6 +413,7 @@ textarea{resize:vertical;min-height:60px;line-height:1.5}
 <div class="cta-back" id="ctaModal" role="dialog" aria-modal="true" aria-labelledby="ctaTitle" hidden>
   <div class="cta-box">
     <button class="cta-x" type="button" id="ctaCloseX" aria-label="닫기">✕</button>
+    <img class="cta-logo" src="corebridge_logo.png" alt="코어브릿지 COREBRIDGE" width="50" height="36">
     <span class="cta-kicker" id="ctaKicker">PRO · 매장 맞춤 디자인</span>
     <h3 id="ctaTitle">맞춤 디자인·인쇄물 풀패키지 의뢰</h3>
     <p class="cta-desc" id="ctaDesc"></p>
