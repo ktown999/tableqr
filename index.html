@@ -8,6 +8,15 @@
 <meta name="theme-color" content="#0f766e">
 <meta property="og:title" content="TableQR — 1분 QR 메뉴판 · 테이블 포스터">
 <meta property="og:description" content="QR 메뉴판 + A4/A5 테이블 포스터를 1분 만에. 설치·서버·월 비용 0원.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TableQR">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://ktown999.github.io/tableqr/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TableQR — 1분 QR 메뉴판 · 테이블 포스터">
+<meta name="twitter:description" content="QR 메뉴판과 인쇄용 테이블 포스터를 1분 만에. 설치·서버·월 비용 0원.">
+<link rel="canonical" href="https://ktown999.github.io/tableqr/">
 <style id="pageRule">@page{size:210mm 297mm;margin:0}</style>
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -267,7 +276,7 @@ textarea{resize:vertical;min-height:60px;line-height:1.5}
 
 @media print{
   html,body{background:#fff!important;margin:0;padding:0}
-  #app,#viewerRoot,.site-foot,.toast,.lang-fab{display:none!important}
+  #app,#viewerRoot,.site-foot,.toast,.lang-fab,.cta-back{display:none!important}
   #printRoot{display:block}
   .poster{page-break-after:always;break-after:page;margin:0}
   .poster:last-child{page-break-after:auto;break-after:auto}
@@ -276,6 +285,7 @@ textarea{resize:vertical;min-height:60px;line-height:1.5}
 
 @media(max-width:760px){
   .topbar-in{padding:0 14px;height:58px;gap:10px}
+  .top-actions #topProBtn{display:none}
   .brand-txt small{display:none}
   .brand .mark{width:30px;height:30px}
   .top-actions .btn.ghost{display:none}
@@ -292,6 +302,25 @@ textarea{resize:vertical;min-height:60px;line-height:1.5}
   .poster-stage{padding:8px}
 }
 
+/* ---------- Pro CTA · share · modal ---------- */
+.pro-card{background:linear-gradient(140deg,#fff,#effaf7 70%,#fff);border-color:#c5e6e0}
+.pro-card .pro-kicker{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--brand-ink);background:#fff;border:1px solid #b9e0d9;border-radius:999px;padding:3px 9px;margin-bottom:8px;text-transform:uppercase}
+.pro-card b{display:block;font-size:14px;color:var(--ink);letter-spacing:-.01em;margin-bottom:4px}
+.pro-card p{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 10px}
+.share-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:12px;color:var(--muted)}
+.cta-back{position:fixed;inset:0;background:rgba(11,18,32,.58);backdrop-filter:blur(3px);display:grid;place-items:center;z-index:95;padding:20px}
+.cta-back[hidden]{display:none}
+.cta-box{position:relative;background:#fff;border-radius:20px;max-width:470px;width:100%;padding:26px;box-shadow:0 40px 90px -30px rgba(0,0,0,.6);border:1px solid var(--line)}
+.cta-box .cta-x{position:absolute;right:14px;top:14px;border:1px solid var(--line);background:#f1f5fb;color:var(--muted);width:30px;height:30px;border-radius:9px;font-size:13px;font-weight:800;display:grid;place-items:center;cursor:pointer}
+.cta-box .cta-x:hover{color:var(--ink)}
+.cta-box .cta-kicker{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--brand-ink);background:var(--brand-soft);border-radius:999px;padding:4px 10px;margin-bottom:10px;text-transform:uppercase}
+.cta-box h3{font-size:20px;letter-spacing:-.02em;margin-bottom:8px}
+.cta-box .cta-desc{font-size:13.5px;color:var(--body);line-height:1.65;margin-bottom:15px}
+.cta-mail{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;background:#f7fafc;padding:9px 10px 9px 13px;margin-bottom:13px}
+.cta-mail .cta-email{font-family:var(--mono);font-size:13.5px;font-weight:700;color:var(--ink);flex:1;min-width:170px;user-select:all}
+.cta-actions{display:flex;gap:8px;flex-wrap:wrap}
+.cta-actions .btn{flex:1;min-width:135px}
+.cta-fine{font-size:11.5px;color:var(--faint);margin-top:12px;line-height:1.55}
 </style>
 </head>
 <body>
@@ -315,6 +344,7 @@ textarea{resize:vertical;min-height:60px;line-height:1.5}
           <button data-act="uiLang" data-v="en">EN</button>
         </div>
         <button class="btn ghost" data-act="png">QR PNG</button>
+        <button class="btn soft sm" data-act="pro" id="topProBtn">Pro</button>
         <button class="btn primary" id="printBtnTop" data-act="print">포스터 인쇄 / PDF</button>
       </div>
     </div>
@@ -341,7 +371,14 @@ textarea{resize:vertical;min-height:60px;line-height:1.5}
         <div class="qr-actions">
           <button class="btn ghost sm" data-act="png">QR PNG</button>
           <button class="btn quiet sm" data-act="copyLink" id="copyBtn">링크 복사</button>
+          <button class="btn quiet sm" data-act="shareTool" id="sideShareBtn">공유</button>
         </div>
+      </div>
+      <div class="side-card pro-card">
+        <span class="pro-kicker" id="proKicker">PRO · 매장 맞춤 디자인</span>
+        <b id="proTitle">매장 맞춤 디자인·인쇄물 풀패키지</b>
+        <p id="proDesc">메뉴판 디자인, 테이블 텐트·포스터·스티커 인쇄까지 맞춤으로 제작해 드립니다. 무료 도구는 그대로 쓰셔도 됩니다.</p>
+        <button class="btn primary sm" data-act="pro" id="proCtaBtn" style="width:100%">맞춤 제작 문의</button>
       </div>
     </aside>
   </main>
@@ -353,6 +390,25 @@ textarea{resize:vertical;min-height:60px;line-height:1.5}
 
 <div id="printRoot"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<div class="cta-back" id="ctaModal" role="dialog" aria-modal="true" aria-labelledby="ctaTitle" hidden>
+  <div class="cta-box">
+    <button class="cta-x" type="button" id="ctaCloseX" aria-label="닫기">✕</button>
+    <span class="cta-kicker" id="ctaKicker">PRO · 매장 맞춤 디자인</span>
+    <h3 id="ctaTitle">맞춤 디자인·인쇄물 풀패키지 의뢰</h3>
+    <p class="cta-desc" id="ctaDesc"></p>
+    <div class="cta-mail">
+      <span class="cta-email" id="ctaEmail">xxxu010@naver.com</span>
+      <button class="btn primary sm" type="button" id="ctaCopyEmail">이메일 복사</button>
+    </div>
+    <div class="cta-actions">
+      <a class="btn primary" id="ctaMailto" href="mailto:xxxu010@naver.com">문의 메일 작성</a>
+      <a class="btn ghost" id="ctaCheckout" href="#" target="_blank" rel="noopener" hidden>바로 시작하기</a>
+      <button class="btn ghost" type="button" id="ctaClose">닫기</button>
+    </div>
+    <p class="cta-fine" id="ctaFine"></p>
+  </div>
+</div>
 
 <script>
 /* TableQR — 순수 자바스크립트 QR 코드 생성기 (외부 라이브러리·CDN 없음)
@@ -806,6 +862,56 @@ function copyText(text) {
   }
 }
 
+/* ---------------- 수익화 CTA 설정 ----------------
+   결제·상품 링크가 확정되면 CHECKOUT_URL만 바꾸면 됩니다.
+   비워 두면 문의 모달(이메일 복사 + mailto)로 안내합니다. */
+var CTA_CONFIG = {
+  CHECKOUT_URL: '',
+  CONTACT_EMAIL: 'xxxu010@naver.com',
+  TOOL_URL: 'https://ktown999.github.io/tableqr/'
+};
+function copyPlain(text, okMsg) {
+  function done() { toast(okMsg || t('shareCopied')); }
+  function fallback() {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { toast(uiLang === 'en' ? 'Copy is blocked — press and hold to copy.' : '복사가 막혀 있습니다. 길게 눌러 직접 복사해 주세요'); }
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+  else fallback();
+}
+function openCta() {
+  $('#ctaKicker').textContent = t('ctaKicker');
+  $('#ctaTitle').textContent = t('ctaTitle');
+  $('#ctaDesc').textContent = t('ctaDesc');
+  $('#ctaEmail').textContent = CTA_CONFIG.CONTACT_EMAIL;
+  $('#ctaCopyEmail').textContent = t('ctaEmailCopy');
+  $('#ctaMailto').textContent = t('ctaMailto');
+  $('#ctaCheckout').textContent = t('ctaCheckout');
+  $('#ctaClose').textContent = t('ctaClose');
+  $('#ctaFine').textContent = t('ctaFine');
+  $('#ctaMailto').setAttribute('href', 'mailto:' + CTA_CONFIG.CONTACT_EMAIL + '?subject=' + encodeURIComponent(t('ctaSubject')) + '&body=' + encodeURIComponent(t('ctaBody')));
+  var co = $('#ctaCheckout');
+  if (CTA_CONFIG.CHECKOUT_URL) { co.hidden = false; co.setAttribute('href', CTA_CONFIG.CHECKOUT_URL); } else co.hidden = true;
+  $('#ctaModal').hidden = false;
+  $('#ctaClose').focus();
+}
+function closeCta() { var m = $('#ctaModal'); if (m) m.hidden = true; }
+function wireCtaEvents() {
+  var modal = $('#ctaModal'); if (!modal) return;
+  $('#ctaClose').addEventListener('click', closeCta);
+  $('#ctaCloseX').addEventListener('click', closeCta);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeCta(); });
+  $('#ctaCopyEmail').addEventListener('click', function () {
+    copyPlain(CTA_CONFIG.CONTACT_EMAIL, CTA_CONFIG.CONTACT_EMAIL + ' · ' + t('ctaEmailCopied'));
+    var btn = $('#ctaCopyEmail'); btn.textContent = t('ctaEmailCopied');
+    setTimeout(function () { btn.textContent = t('ctaEmailCopy'); }, 1600);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCta(); });
+}
+
 /* ---------------- i18n ---------------- */
 var T = {
   ko: {
@@ -845,7 +951,21 @@ var T = {
     needBase: '메뉴판 주소를 먼저 넣어 주세요', needLink: '매장 링크 주소를 먼저 넣어 주세요',
     dataTooBig: '이 메뉴는 데이터 URL로는 큽니다', tooBig: 'QR 용량 초과',
     saved: '저장했습니다', reset: '처음 상태로 돌아갔습니다',
-    fitOk: '인쇄 준비 완료', qrReady: 'QR 준비됨'
+    fitOk: '인쇄 준비 완료', qrReady: 'QR 준비됨',
+    proBtn: 'Pro 문의',
+    proKicker: 'PRO · 매장 맞춤 디자인',
+    proTitle: '매장 맞춤 디자인·인쇄물 풀패키지',
+    proDesc: '메뉴판 디자인, 테이블 텐트·포스터·스티커 인쇄까지 맞춤으로 제작해 드립니다. 무료 도구는 그대로 쓰셔도 됩니다.',
+    proCta: '맞춤 제작 문의',
+    copyToolLink: '도구 링크 복사', shareBtn: '공유', shareCopied: '도구 링크를 복사했습니다.',
+    shareText: '1분 만에 QR 메뉴판과 테이블 포스터 — TableQR',
+    ctaKicker: 'PRO · 매장 맞춤 디자인',
+    ctaTitle: '맞춤 디자인·인쇄물 풀패키지 의뢰',
+    ctaDesc: '메뉴판 디자인, 테이블 텐트·포스터·스티커 인쇄, 매장별 QR 세팅까지 맞춤으로 도와드립니다. 아래 이메일로 문의하시면 영업일 기준 1일 안에 답장드립니다.',
+    ctaSubject: '[TableQR] 매장 맞춤 디자인·인쇄물 의뢰',
+    ctaBody: '안녕하세요, TableQR 맞춤 디자인·인쇄물을 문의합니다.\n\n· 매장명:\n· 업종:\n· 매장 수:\n· 원하는 작업(디자인, 테이블 텐트/포스터/스티커 인쇄 등):\n· 희망 납기:\n\n감사합니다.',
+    ctaEmailCopy: '이메일 복사', ctaEmailCopied: '복사됨 ✓', ctaMailto: '문의 메일 작성', ctaCheckout: '바로 시작하기', ctaClose: '닫기',
+    ctaFine: '무료 QR 메뉴판·포스터 기능은 그대로 유지됩니다. 지금은 상담 예약만 받으며 결제되지 않습니다.'
   },
   en: {
     tagline: '1-minute QR menu · table poster',
@@ -884,7 +1004,21 @@ var T = {
     needBase: 'Enter the menu page address first', needLink: 'Enter the store URL first',
     dataTooBig: 'This menu is too large for a data URL', tooBig: 'QR capacity exceeded',
     saved: 'Saved', reset: 'Back to the starting state',
-    fitOk: 'Ready to print', qrReady: 'QR ready'
+    fitOk: 'Ready to print', qrReady: 'QR ready',
+    proBtn: 'Pro',
+    proKicker: 'PRO · CUSTOM STORE DESIGN',
+    proTitle: 'Custom store design & print package',
+    proDesc: 'Menu design, table tents, posters and stickers printed and shipped for your store. The free tool stays free.',
+    proCta: 'Ask about custom design',
+    copyToolLink: 'Copy tool link', shareBtn: 'Share', shareCopied: 'Tool link copied.',
+    shareText: 'QR menu and table posters in one minute — TableQR',
+    ctaKicker: 'PRO · CUSTOM STORE DESIGN',
+    ctaTitle: 'Custom design & print package inquiry',
+    ctaDesc: 'Menu design, printed table tents, posters and stickers, and QR setup per store — we handle it for you. Email us and we will reply within one business day.',
+    ctaSubject: '[TableQR] Custom design & print package inquiry',
+    ctaBody: 'Hello, I am interested in TableQR custom design and print.\n\n· Store name:\n· Business type:\n· Number of stores:\n· What you need (design, table tents / posters / stickers, etc.):\n· Preferred delivery date:\n\nThank you.',
+    ctaEmailCopy: 'Copy email', ctaEmailCopied: 'Copied ✓', ctaMailto: 'Write an email', ctaCheckout: 'Continue', ctaClose: 'Close',
+    ctaFine: 'The free QR menu and poster tools stay unchanged. Consultation only — nothing is charged now.'
   }
 };
 var uiLang = 'ko';
@@ -1640,6 +1774,8 @@ function renderQrPanel() {
     '<button class="btn ghost" data-act="png">' + t('pngBtn') + '</button>' +
     '</div>' +
     '<div class="hint" style="margin-top:8px">' + t('inPreview') + '</div>' +
+    '<div class="share-row"><button class="btn ghost sm" data-act="copyTool">' + t('copyToolLink') + '</button>' +
+    '<button class="btn ghost sm" data-act="shareTool">' + t('shareBtn') + '</button></div>' +
     '</div>' +
     '<div class="card"><div class="card-h"><div><h3>' + t('previewT') + '</h3></div></div>' +
     '<div class="poster-stage" id="posterStage"><div class="hint" style="padding:20px">…</div></div></div>';
@@ -1656,6 +1792,9 @@ function renderSavePanel() {
     '<button class="btn ghost sm" data-act="import">' + t('importBtn') + '</button>' +
     '<button class="btn quiet sm" data-act="reset">' + t('resetBtn') + '</button>' +
     '</div>' +
+    '<div class="share-row"><span>' + (uiLang === 'en' ? 'Share this tool' : '이 도구 공유하기') + '</span>' +
+    '<button class="btn ghost sm" data-act="copyTool">' + t('copyToolLink') + '</button>' +
+    '<button class="btn ghost sm" data-act="shareTool">' + t('shareBtn') + '</button></div>' +
     '<div class="note" style="margin-top:12px"><span>💡</span><span>' +
     (uiLang === 'en'
       ? 'A store-only page bakes the menu into one small HTML file. Host it and the QR becomes short (v3–4) — the easiest code for customers to scan. Use it when you set up several stores.'
@@ -1691,6 +1830,13 @@ function renderSide() {
   if (qrTitle) qrTitle.textContent = t('qrTitle');
   var copyBtn = $('#copyBtn');
   if (copyBtn) copyBtn.textContent = t('copyLink');
+  var sideShare = $('#sideShareBtn');
+  if (sideShare) sideShare.textContent = t('shareBtn');
+  var topPro = $('#topProBtn'); if (topPro) topPro.textContent = t('proBtn');
+  var pk = $('#proKicker'); if (pk) pk.textContent = t('proKicker');
+  var pt = $('#proTitle'); if (pt) pt.textContent = t('proTitle');
+  var pd = $('#proDesc'); if (pd) pd.textContent = t('proDesc');
+  var pc = $('#proCtaBtn'); if (pc) pc.textContent = t('proCta');
 }
 
 /* ---------------- events ---------------- */
@@ -1757,6 +1903,13 @@ document.addEventListener('click', function (e) {
   if (act === 'qrmode') { state.qr.mode = v; renderPanel(); refreshAll(); saveState(); return; }
   if (act === 'print') { doPrint(); return; }
   if (act === 'png') { downloadPng(); return; }
+  if (act === 'pro') { openCta(); return; }
+  if (act === 'copyTool') { copyPlain(CTA_CONFIG.TOOL_URL, t('shareCopied')); return; }
+  if (act === 'shareTool') {
+    if (navigator.share) navigator.share({ title: 'TableQR', text: t('shareText'), url: CTA_CONFIG.TOOL_URL }).catch(function () {});
+    else copyPlain(CTA_CONFIG.TOOL_URL, t('shareCopied'));
+    return;
+  }
   if (act === 'exportPage') { exportStorePage(); return; }
   if (act === 'copyLink') {
     if (lastResolved && lastResolved.text && lastResolved.text.indexOf('data:') !== 0) copyText(lastResolved.text);
@@ -1828,6 +1981,7 @@ function boot() {
   if (hash.indexOf('#m=') === 0) { initViewer(hash.slice(3)); return; }
   $('#app').hidden = false;
   renderAll();
+  wireCtaEvents();
   refreshAll();
 }
 
