@@ -353,6 +353,14 @@ textarea{resize:vertical;min-height:60px;line-height:1.5}
 @media (min-width:700px){.cb-cta-btn{display:inline-block;width:auto;min-width:260px}}
 @media print{.cb-cta{display:none !important}}
 </style>
+<!-- COREBRIDGE 모바일 가독성·탭 보완 (2026-12-19 QA) — 최소 12px 글자, 40px 탭 -->
+<style id="cb-qa-mobile">
+@media (max-width:640px){
+  .mini,.hint,.tiny,.cap,.pill,.badge,.tag,.fine,.note,.asof,.src,.lbl,.count,.lead,.pdesc,.brand-foot,.cb-cross,.kicker,.field>span,.trust li,.hintline span,.bcard p,.disc,.foot-row,.sheet-foot,.board-hero .meta .pill,.board-foot span,.board-kicker,#qrMeta .s,#phoneHint,#proKicker{font-size:12px !important;line-height:1.45}
+  nav#tabs button,.preset-bar .preset,.linkrow button,.topbar .seg button,header.topbar a.brand,.btn{min-height:40px}
+  #phonePreview .catnav button{min-height:0;pointer-events:none}
+}
+</style>
 </head>
 <body>
 <div id="viewerRoot" hidden></div>
@@ -408,7 +416,7 @@ textarea{resize:vertical;min-height:60px;line-height:1.5}
       <div class="side-card pro-card">
         <span class="pro-kicker" id="proKicker">PRO · 매장 맞춤 디자인</span>
         <b id="proTitle">매장 맞춤 디자인·인쇄물 풀패키지</b>
-        <p id="proDesc">메뉴판 디자인, 테이블 텐트·포스터·스티커 인쇄까지 맞춤으로 제작해 드립니다. 무료 도구는 그대로 쓰셔도 됩니다.</p>
+        <p id="proDesc">메뉴판 디자인, 테이블 텐트·포스터·스티커 인쇄까지 맞춤으로 제작해 드립니다. 결제 연결 준비 중 · 지금은 이메일 문의로 견적을 안내드립니다. 무료 도구는 그대로 쓰셔도 됩니다.</p>
         <button class="btn primary sm" data-act="pro" id="proCtaBtn" style="width:100%">맞춤 제작 문의</button>
       </div>
     </aside>
@@ -997,7 +1005,7 @@ var T = {
     proBtn: 'Pro 문의',
     proKicker: 'PRO · 매장 맞춤 디자인',
     proTitle: '매장 맞춤 디자인·인쇄물 풀패키지',
-    proDesc: '메뉴판 디자인, 테이블 텐트·포스터·스티커 인쇄까지 맞춤으로 제작해 드립니다. 무료 도구는 그대로 쓰셔도 됩니다.',
+    proDesc: '메뉴판 디자인, 테이블 텐트·포스터·스티커 인쇄까지 맞춤으로 제작해 드립니다. 결제 연결 준비 중 · 지금은 이메일 문의로 견적을 안내드립니다. 무료 도구는 그대로 쓰셔도 됩니다.',
     proCta: '맞춤 제작 문의',
     copyToolLink: '도구 링크 복사', shareBtn: '공유', shareCopied: '도구 링크를 복사했습니다.',
     shareText: '1분 만에 QR 메뉴판과 테이블 포스터 — TableQR',
@@ -1050,7 +1058,7 @@ var T = {
     proBtn: 'Pro',
     proKicker: 'PRO · CUSTOM STORE DESIGN',
     proTitle: 'Custom store design & print package',
-    proDesc: 'Menu design, table tents, posters and stickers printed and shipped for your store. The free tool stays free.',
+    proDesc: 'Menu design, table tents, posters and stickers printed and shipped for your store. Checkout is not connected yet — email us for a quote. The free tool stays free.',
     proCta: 'Ask about custom design',
     copyToolLink: 'Copy tool link', shareBtn: 'Share', shareCopied: 'Tool link copied.',
     shareText: 'QR menu and table posters in one minute — TableQR',
@@ -1821,7 +1829,7 @@ function renderQrPanel() {
     '</div>' +
     '<div class="card"><div class="card-h"><div><h3>' + t('previewT') + '</h3></div></div>' +
     '<div class="poster-stage" id="posterStage"><div class="hint" style="padding:20px">…</div></div></div>' +
-    '<div class="cb-cta"><span class="cb-cta-kicker">QR 메뉴판 완성</span><p class="cb-cta-title">메뉴판은 나왔고, 손님이 볼 영상은 없습니다</p><p class="cb-cta-sub">매장 사진만으로 15초 숏폼 2편을 무료 베타로 만들어 드립니다. 결제 정보는 받지 않습니다.</p><a class="cb-cta-btn" href="mailto:bridgeco31@gmail.com?subject=%5B%ED%8A%B8%EB%9E%992%5D%20%EC%88%8F%ED%8F%BC%20%EB%AC%B4%EB%A3%8C%20%EB%B2%A0%ED%83%80%20%EC%8B%A0%EC%B2%AD%20%E2%80%94%20TableQR">숏폼 무료 베타 신청 →</a><p class="cb-cta-trust">무료 베타 · 회신 후 3~5일 · 계속할 때만 월 8만~14만 원대</p><p class="cb-cta-alt">메뉴 원가가 궁금하면 → <a href="https://kmong.com/@%EC%BD%94%EC%96%B4%EB%B8%8C%EB%A6%BF%EC%A7%80" data-kmong-id="934348" target="_blank" rel="noopener">배달 원가 엑셀 (심사 대기)</a></p></div>';
+    '<div class="cb-cta"><span class="cb-cta-kicker">QR 메뉴판 완성</span><p class="cb-cta-title">메뉴판은 나왔고, 손님이 볼 영상은 없습니다</p><p class="cb-cta-sub">매장 사진만으로 15초 숏폼 2편을 무료 베타로 만들어 드립니다. 결제 정보는 받지 않습니다.</p><a class="cb-cta-btn" href="mailto:bridgeco31@gmail.com?subject=%5B%ED%8A%B8%EB%9E%992%5D%20%EC%88%8F%ED%8F%BC%20%EB%AC%B4%EB%A3%8C%20%EB%B2%A0%ED%83%80%20%EC%8B%A0%EC%B2%AD%20%E2%80%94%20TableQR">숏폼 무료 베타 신청 →</a><p class="cb-cta-trust">무료 베타 · 회신 후 3~5일 · 유료 전환은 선택, 가격·편수는 회신에서 안내</p><p class="cb-cta-alt">메뉴 원가가 궁금하면 → <a href="https://kmong.com/@%EC%BD%94%EC%96%B4%EB%B8%8C%EB%A6%BF%EC%A7%80" data-kmong-id="934348" target="_blank" rel="noopener">배달 원가 엑셀 (크몽 심사 중)</a></p></div>';
 }
 
 function renderSavePanel() {
